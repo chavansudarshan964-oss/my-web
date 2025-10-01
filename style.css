@@ -1,0 +1,430 @@
+/* =============================
+   GLOBAL STYLES
+============================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #0ef; /* neon cyan */
+  --secondary: #ff007f; /* neon pink accent */
+  --bg-dark: #0a0a0f;
+  --bg-light: #ffffff;
+  --text-light: #f5f5f5;
+  --text-dark: #0a0a0f;
+  --muted: #9ca3af;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  display: flex;
+}
+
+/* =============================
+   SIDEBAR
+============================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 100vh;
+  background: #0d0d14;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar .avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.sidebar .brand-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sidebar .real-name {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sidebar .title {
+  font-size: 1rem;
+  margin: 0.8rem 0;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.nav-menu {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.nav-menu ul {
+  list-style: none;
+}
+
+.nav-menu ul li {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.nav-menu ul li a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-menu ul li a:hover {
+  color: var(--primary);
+}
+
+.social-links {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: var(--muted);
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--primary);
+}
+
+.theme-toggle {
+  margin-top: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+}
+
+/* =============================
+   MAIN CONTENT
+============================= */
+main {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 2rem;
+}
+
+/* =============================
+   HERO SECTION
+============================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 5rem 0;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 550px;
+  border-radius: 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.hero-content p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.cta-button {
+  display: inline-block;
+  background: var(--secondary);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.cta-button:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+/* =============================
+   ABOUT SECTION
+============================= */
+.about {
+  margin-top: 5rem;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.about p {
+  line-height: 1.8;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* =============================
+   SKILLS SECTION
+============================= */
+.skills {
+  margin-top: 5rem;
+}
+
+.skills h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.skills ul li {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+}
+
+.tools div {
+  margin: 0.5rem 0;
+}
+
+.micro-skill p {
+  font-style: italic;
+  color: var(--secondary);
+}
+
+/* =============================
+   PROJECTS SECTION
+============================= */
+.projects {
+  margin-top: 5rem;
+}
+
+.projects h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.thumbnail-slider {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.thumbnail-slide {
+  min-width: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.thumbnail-slide img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+/* =============================
+   COMPARISON SECTION
+============================= */
+.comparison {
+  margin-top: 5rem;
+}
+
+.comparison h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.comparison-slider {
+  display: flex;
+  overflow: hidden;
+}
+
+.comparison-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.comparison-item img {
+  width: 48%;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* =============================
+   SERVICES SECTION
+============================= */
+.services {
+  margin-top: 5rem;
+}
+
+.services h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.services ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.services ul li {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem 2rem;
+  border-radius: 20px;
+}
+
+/* =============================
+   RESUME SECTION
+============================= */
+.resume {
+  margin-top: 5rem;
+  text-align: center;
+}
+
+.resume h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.download-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #000;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.download-btn:hover {
+  background: var(--secondary);
+  color: #fff;
+}
+
+/* =============================
+   CONTACT SECTION
+============================= */
+.contact {
+  margin-top: 5rem;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.contact button {
+  background: var(--secondary);
+  color: #fff;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.contact button:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+/* =============================
+   FOOTER
+============================= */
+.footer {
+  margin-top: 5rem;
+  text-align: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+
+/* =============================
+   RESPONSIVE DESIGN
+============================= */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  main {
+    margin: 0;
+    width: 100%;
+    padding: 1rem;
+  }
+  .hero {
+    flex-direction: column;
+  }
+  .comparison-item {
+    flex-direction: column;
+  }
+  .comparison-item img {
+    width: 100%;
+  }
+}
